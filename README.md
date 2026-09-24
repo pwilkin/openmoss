@@ -36,6 +36,17 @@ Prebuilt binaries for Linux and Windows (Vulkan, ROCm, CUDA) are published on th
 against, so no separate llama.cpp build is needed. Serves as the `openmoss` backend of
 [Lemonade](https://github.com/lemonade-sdk/lemonade).
 
+## What's new in 0.3.1
+
+A performance fix for MOSS-SoundEffect on ROCm and CUDA.
+
+- The bundled llama.cpp now carries upstream's fix for the HIP/CUDA `conv_transpose_1d`
+  kernel, whose cost grew with the square of the clip length. MOSS-SoundEffect's audio
+  decode for a 3 s clip drops from ~360 s to ~1.8 s on a Radeon 8060S; everything already
+  ran on the GPU, it was just that one kernel. Vulkan was never affected.
+- MOSS-TTS output is unchanged on Vulkan. On ROCm it differs slightly, from upstream's
+  `-ffast-math` HIP build flag, by less than the usual ROCm-vs-Vulkan difference.
+
 ## What's new in 0.3.0
 
 This release makes voice cloning practical for production use and preserves model precision
